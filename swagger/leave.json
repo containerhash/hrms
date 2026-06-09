@@ -1,0 +1,295 @@
+{
+  "/leave": {
+    "get": {
+      "tags": ["Leave"],
+      "summary": "Get all employees in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "post": {
+      "tags": ["Leave"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Leave",
+            "properties": {
+              "leaveName": {
+                "type": "string",
+                "default": "test132"
+              },
+              "leaveNote": {
+                "type": "string",
+                "default": "test132"
+              },
+              "maximumUnitAllowed": {
+                "type": "integer",
+                "default": "1",
+                "maximum": "10"
+              },
+              "unit": {
+                "type": "integer",
+                "default": "10"
+              },
+              "accumulated": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "required": ["updateFields"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    }
+  },
+  "/leave/{id}": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "type": "string"
+      }
+    ],
+    "get": {
+      "tags": ["Leave"],
+      "summary": "Get employee in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "post": {
+      "tags": ["Leave"],
+      "summary": "Assign leave to employee",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Leave",
+            "properties": {
+              "assignTo": {
+                "type": "array",
+                "default": [202]
+              }
+            },
+            "required": ["updateFields"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    },
+    "delete": {
+      "tags": ["Leave"],
+      "summary": "Get employee in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "patch": {
+      "tags": ["Leave"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Leave",
+            "properties": {
+              "project": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "default": "AppyHere"
+                  },
+                  "permission": {
+                    "type": "string",
+                    "default": "owner"
+                  }
+                }
+              }
+            },
+            "required": ["category", "text", "image"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    }
+  },
+  "/leave/apply/{id}": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "type": "string"
+      }
+    ],
+    "post": {
+      "tags": ["Leave"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Leave",
+            "properties": {
+              "employeeId": {
+                "type": "integer",
+                "default": 202
+              },
+              "approvedBy": {
+                "type": "string",
+                "default": "test"
+              },
+              "from": {
+                "type": "string",
+                "default": "2080/02/19"
+              },
+              "to": {
+                "type": "string",
+                "default": "2080/02/19"
+              },
+              "employeeName": {
+                "type": "string",
+                "default": "test"
+              },
+              "reason": {
+                "type": "string",
+                "default": "test leave!"
+              }
+            },
+            "required": ["employeeId", "approvedBy", "from", "to", "employeeName", "reason"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    }
+  },
+  "/leave/changeAppliedLeaveStatus/{id}": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "type": "string"
+      }
+    ],
+    "post": {
+      "tags": ["Leave"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Leave",
+            "properties": {
+              "employeeId": {
+                "type": "integer",
+                "default": 202
+              },
+              "date": {
+                "type": "string",
+                "default": "2080/02/19"
+              },
+              "status": {
+                "type": "string",
+                "default": "accepted"
+              }
+            },
+            "required": ["employeeId", "date", "status"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    }
+  },
+  "/leave/employee/appliedLeave": {
+    "get": {
+      "tags": ["Leave"],
+      "summary": "Get employee status in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  },
+  "/leave/balance": {
+    "get": {
+      "tags": ["Leave"],
+      "summary": "Get employee status in system",
+      "parameters": [
+        {
+          "name": "eid",
+          "in": "query",
+          "required": true,
+          "description": "ID of perk that we want to find",
+          "default": 201,
+          "type": "integer"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "/perks": {
+    "post": {
+      "tags": ["Perks"],
+      "description": "Create new perk in system",
+      "parameters": [
+        {
+          "name": "accept-version",
+          "in": "header",
+          "type": "string",
+          "default": "v1",
+          "required": true
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "description": "Perk that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Perks",
+            "properties": {
+              "category": {
+                "type": "string",
+                "default": "test"
+              },
+              "text": {
+                "type": "string",
+                "default": "The default Add-On"
+              },
+              "image": {
+                "type": "string",
+                "default": "https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+              }
+            },
+            "required": ["category", "text", "image"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New perk is created"
+        }
+      }
+    },
+    "get": {
+      "tags": ["Perks"],
+      "summary": "Get all perks in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  },
+  "/perks/{id}": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of perk that we want to find",
+        "type": "string"
+      }
+    ],
+    "get": {
+      "tags": ["Perks"],
+      "summary": "Get Perk in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  },
+  "/perks/{id}/items/{itemId}": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of perk that we want to find",
+        "type": "string"
+      },
+      {
+        "name": "itemId",
+        "in": "path",
+        "required": true,
+        "description": "Item ID of perk that we want to find",
+        "type": "string"
+      }
+    ],
+    "get": {
+      "tags": ["Perks"],
+      "summary": "Get Perk Item in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "delete": {
+      "tags": ["Perks"],
+      "summary": "Delete Perk Item in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "patch": {
+      "tags": ["Perks"],
+      "summary": "Update Perk Item in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "Perk that we want to update",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Perks",
+            "properties": {
+              "text": {
+                "type": "string",
+                "default": "The default Add-On"
+              },
+              "image": {
+                "type": "string",
+                "default": "https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+              }
+            },
+            "required": []
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  }
+}

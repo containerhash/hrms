@@ -1,0 +1,24 @@
+{
+  "Perks": {
+    "type": "object",
+    "required": ["category", "text", "image"],
+    "properties": {
+      "description": "Request details for Perks",
+      "properties": {
+        "category": {
+          "type": "string",
+          "default": "test"
+        },
+        "text": {
+          "type": "string",
+          "default": "The default Add-On"
+        },
+        "image": {
+          "type": "string",
+          "default": "https://upload.wikimedia.org/wikipedia/commons/3/33/Vanamo_Logo.png"
+        }
+      },
+      "required": ["category", "text", "image"]
+    }
+  }
+}

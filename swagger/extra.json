@@ -1,0 +1,31 @@
+{
+  "/file/uploadUrl": {
+    "get": {
+      "tags": ["Extra"],
+      "summary": "Get presigned URL for file upload",
+      "parameters": [
+        {
+          "name": "ext",
+          "in": "query",
+          "type": "string",
+          "format": "string",
+          "default": "png",
+          "required": true
+        },
+        {
+          "name": "fileType",
+          "in": "query",
+          "type": "string",
+          "format": "string",
+          "default": "application/png",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  }
+}

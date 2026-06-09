@@ -1,0 +1,58 @@
+// src/model/Jobs/ApplicantHistory.js
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
+
+const historyAction = {
+  CREATED: "created",
+  UPDATED: "updated",
+  STATUS_CHANGED: "status_changed",
+  DELETED: "deleted",
+};
+
+const applicantHistorySchema = new Schema(
+  {
+    // Reference to Applicant
+    applicantId: {
+      type: Schema.Types.ObjectId,
+      ref: "applicantModel",
+      required: true,
+    },
+
+    // Action details
+    action: {
+      type: String,
+      enum: Object.values(historyAction),
+      required: true,
+    },
+    oldStatus: String,
+    newStatus: String,
+
+    // Changed fields
+    changes: {
+      type: Schema.Types.Mixed,
+      default: {},
+    },
+
+    // Who made the change
+    changedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    // Additional context
+    notes: String,
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// Index for faster lookups
+applicantHistorySchema.index({ applicantId: 1, createdAt: -1 });
+
+const ApplicantHistory = mongoose.model(
+  "ApplicantHistory",
+  applicantHistorySchema
+);
+module.exports = { ApplicantHistory, historyAction };

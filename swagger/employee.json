@@ -1,0 +1,328 @@
+{
+  "/employee": {
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get all employees in system",
+      "parameters": [
+        {
+          "name": "onboardingStatus",
+          "in": "query",
+          "required": true,
+          "description": "ID of perk that we want to find",
+          "default": "onboarded",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "post": {
+      "tags": ["Employee"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Employee",
+            "properties": {
+              "employeeName": {
+                "type": "string",
+                "default": "test132"
+              },
+              "gender": {
+                "type": "string",
+                "default": "female"
+              },
+              "email": {
+                "type": "string",
+                "default": "test123@eeposit.com"
+              },
+              "reportingManager": {
+                "type": "string",
+                "default": "test"
+              },
+              "status": {
+                "type": "string",
+                "default": "resigned"
+              },
+              "employeeNumber": {
+                "type": "string",
+                "default": "2001"
+              },
+              "dob": {
+                "type": "string",
+                "default": "2080/03/07"
+              },
+              "mobileNumber": {
+                "type": "string",
+                "default": "32132"
+              },
+              "dateOfJoining": {
+                "type": "string",
+                "default": "2080/03/07"
+              },
+              "confirmationDate": {
+                "type": "string",
+                "default": "2080/03/07"
+              },
+              "designation": {
+                "type": "string",
+                "default": "Frontend Tester"
+              },
+              "probation": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "default": "1 month"
+                  },
+                  "count": {
+                    "type": "string",
+                    "default": "30"
+                  }
+                }
+              },
+              "emergency": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "default": "KP BA"
+                  },
+                  "contact": {
+                    "type": "string",
+                    "default": "321312"
+                  },
+                  "relation": {
+                    "type": "string",
+                    "default": "self"
+                  }
+                }
+              },
+              "project": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "default": "AppyHere"
+                  },
+                  "permission": {
+                    "type": "string",
+                    "default": "owner"
+                  }
+                }
+              }
+            },
+            "required": ["updateFields"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    }
+  },
+  "/employee/{id}": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "type": "string"
+      }
+    ],
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get employee in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "patch": {
+      "tags": ["Employee"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Employee",
+            "properties": {
+              "project": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "default": "AppyHere"
+                  },
+                  "permission": {
+                    "type": "string",
+                    "default": "owner"
+                  }
+                }
+              }
+            },
+            "required": ["category", "text", "image"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    }
+  },
+  "/updateInfoRequestByEmployee/id": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "type": "string"
+      }
+    ],
+    "post": {
+      "tags": ["Employee"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Employee",
+            "properties": {
+              "updateFields": {
+                "type": "object",
+                "properties": {
+                  "dob": {
+                    "type": "string",
+                    "default": "2058/03/20"
+                  }
+                }
+              }
+            },
+            "required": ["updateFields"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    },
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get all employees in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  },
+  "/processUpdateRequest/id": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "type": "string"
+      }
+    ],
+    "patch": {
+      "tags": ["Employee"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Employee",
+            "properties": {
+              "action": {
+                "type": "string",
+                "default": "accept"
+              }
+            },
+            "required": ["updateFields"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    },
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get all employees in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  },
+  "/employee/team": {
+    "parameters": [
+      {
+        "name": "projectTeam",
+        "in": "query",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "default": "HRMS",
+        "type": "string"
+      }
+    ],
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get employee in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  },
+  "/employee/getAllUpdateRequestByEmployee": {
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get employee status in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  }
+}

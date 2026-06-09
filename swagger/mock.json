@@ -1,0 +1,155 @@
+{
+  "/employee": {
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get all employees in system",
+      "parameters": [
+        {
+          "name": "onboardingStatus",
+          "in": "query",
+          "required": true,
+          "description": "ID of perk that we want to find",
+          "default": "onboarded",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "post": {
+      "tags": ["Employee"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Employee",
+            "properties": {
+              "employeeName": {
+                "type": "string",
+                "default": "test132"
+              },
+              "project": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "default": "AppyHere"
+                  },
+                  "permission": {
+                    "type": "string",
+                    "default": "owner"
+                  }
+                }
+              }
+            },
+            "required": ["updateFields"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    }
+  },
+  "/employee/{id}": {
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "type": "string"
+      }
+    ],
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get employee in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    },
+    "patch": {
+      "tags": ["Employee"],
+      "description": "Create new employee in system",
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "description": "employee that we want to create",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "description": "Request details for Employee",
+            "properties": {
+              "project": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "default": "AppyHere"
+                  },
+                  "permission": {
+                    "type": "string",
+                    "default": "owner"
+                  }
+                }
+              }
+            },
+            "required": ["category", "text", "image"]
+          }
+        }
+      ],
+      "produces": ["application/json"],
+      "responses": {
+        "201": {
+          "description": "New employee is created"
+        }
+      }
+    }
+  },
+  "/employee/team": {
+    "parameters": [
+      {
+        "name": "projectTeam",
+        "in": "query",
+        "required": true,
+        "description": "ID of employee that we want to find",
+        "default": "HRMS",
+        "type": "string"
+      }
+    ],
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get employee in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  },
+  "/employee/getAllUpdateRequestByEmployee": {
+    "get": {
+      "tags": ["Employee"],
+      "summary": "Get employee status in system",
+      "responses": {
+        "200": {
+          "description": "OK"
+        }
+      }
+    }
+  }
+}
